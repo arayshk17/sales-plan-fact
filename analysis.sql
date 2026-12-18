@@ -1,3 +1,7 @@
+-- Source: sales, one row per month x region.
+-- Group at region grain; sum measures before computing ratios.
+-- Variance is absolute KZT, attainment and gross margin are percentages.
+-- NULLIF protects zero denominators; sorting reveals underperforming regions.
 -- Plan attainment and gross margin, calculated from totals
 SELECT region,
        SUM(plan_kzt) AS plan,
